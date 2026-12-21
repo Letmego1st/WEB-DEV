@@ -2,65 +2,369 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./ASSETS/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Prework Study Guide — notes on HTML, CSS, Git, and JavaScript from Coding Boot Camp prework." />
+    <meta name="theme-color" content="#0f1226" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Study Guide" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236c5cff'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold'%3E%26lt;%2F%26gt;%3C/text%3E%3C/svg%3E" />
     <title>Prework Study Guide</title>
+    <style>
+      :root{
+        --bg:#0f1226; --bg2:#171b38; --surface:#1c2145; --surface2:#232959;
+        --text:#f2f3ff; --muted:#b8bce0; --accent:#8b7cff; --accent2:#ffb35c;
+        --ok:#4ade80; --border:rgba(255,255,255,.12); --radius:18px;
+        --html:#ff7a59; --css:#4da3ff; --git:#ff9f43; --js:#ffd43b;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; color:var(--text);
+        font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+        background:
+          radial-gradient(900px 480px at 85% -10%, rgba(108,92,255,.45), transparent 60%),
+          radial-gradient(700px 420px at -10% 10%, rgba(255,122,89,.28), transparent 60%),
+          linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+        min-height:100dvh;
+      }
+      a{color:var(--accent2)}
+      :focus-visible{outline:3px solid var(--accent2); outline-offset:2px; border-radius:6px}
+      .wrap{width:min(100% - 2rem, 880px); margin-inline:auto}
+      header{padding:2.25rem 0 1rem; text-align:center}
+      .avatar{
+        width:92px; height:92px; object-fit:cover; border-radius:50%;
+        border:3px solid rgba(255,255,255,.35);
+        box-shadow:0 12px 32px rgba(0,0,0,.45);
+      }
+      .eyebrow{letter-spacing:.18em; text-transform:uppercase; font-size:.72rem; color:var(--muted); margin:.9rem 0 .25rem}
+      h1{margin:0; font-size:clamp(2rem,7vw,3.2rem); line-height:1.05; letter-spacing:-.02em}
+      h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+      .tagline{color:var(--muted); margin:.6rem auto 0; max-width:34rem}
+      .console-note{font-size:.9rem; color:var(--muted); margin-top:.75rem}
+      .console-note kbd{background:var(--surface2); border:1px solid var(--border); border-bottom-width:2px; border-radius:6px; padding:.05rem .4rem; font-family:ui-monospace,Menlo,monospace; font-size:.85em}
+
+      .toolbar{
+        position:sticky; top:.6rem; z-index:5; margin:1.25rem 0 1rem;
+        background:rgba(23,27,56,.88); backdrop-filter:blur(10px);
+        border:1px solid var(--border); border-radius:var(--radius);
+        padding:.9rem; box-shadow:0 14px 36px rgba(0,0,0,.35);
+      }
+      .search{display:flex; align-items:center; gap:.55rem; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:.15rem .8rem}
+      .search svg{flex:none; color:var(--muted)}
+      .search input{flex:1; min-width:0; background:none; border:0; color:var(--text); font:inherit; padding:.65rem 0}
+      .search input::placeholder{color:var(--muted)}
+      .search input:focus{outline:none}
+      .search:focus-within{outline:3px solid var(--accent2); outline-offset:2px}
+      .chips{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem}
+      .chip{
+        appearance:none; cursor:pointer; font:inherit; font-weight:600; font-size:.92rem;
+        color:var(--text); background:var(--surface); border:1px solid var(--border);
+        border-radius:999px; padding:.42rem .95rem;
+      }
+      .chip:hover{background:var(--surface2)}
+      .chip[aria-pressed="true"]{background:var(--accent); border-color:transparent; color:#fff}
+      .progress-row{display:flex; align-items:center; gap:.8rem; margin-top:.85rem; font-size:.9rem; color:var(--muted)}
+      .progress{flex:1; height:10px; background:var(--surface); border:1px solid var(--border); border-radius:999px; overflow:hidden}
+      .progress > div{height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--ok)); border-radius:999px; transition:width .35s ease}
+      .pick{
+        margin-top:.85rem; width:100%; cursor:pointer; font:inherit; font-weight:700;
+        color:#211637; background:linear-gradient(90deg,#ffd43b,#ffb35c); border:0;
+        border-radius:12px; padding:.75rem 1rem; box-shadow:0 5px 0 #cd672f;
+      }
+      .pick:active{transform:translateY(3px); box-shadow:0 2px #cd672f}
+      .pick-result{min-height:1.4em; text-align:center; margin:.55rem 0 0; color:var(--accent2); font-weight:600}
+
+      main{padding-bottom:1rem}
+      .grid{display:grid; gap:1rem}
+      @media (min-width:680px){ .grid{grid-template-columns:1fr 1fr} }
+      .card{
+        background:linear-gradient(180deg,var(--surface2),var(--surface));
+        border:1px solid var(--border); border-radius:var(--radius);
+        padding:1.15rem 1.2rem 1rem; box-shadow:0 14px 32px rgba(0,0,0,.3);
+        border-top:5px solid var(--topic,var(--accent));
+        scroll-margin-top:11rem;
+      }
+      .card[hidden]{display:none}
+      .card.done{border-top-color:var(--ok)}
+      .card-head{display:flex; align-items:center; gap:.65rem}
+      .badge{
+        flex:none; width:2.4rem; height:2.4rem; display:grid; place-items:center;
+        border-radius:12px; font-weight:800; font-size:.82rem; color:#14132c;
+        background:var(--topic,var(--accent));
+      }
+      .card h2{margin:0; font-size:1.35rem; letter-spacing:-.01em}
+      .count{margin-left:auto; font-size:.8rem; color:var(--muted); white-space:nowrap}
+      .intro{color:var(--muted); margin:.65rem 0 .35rem; font-size:.95rem}
+      .card ul{margin:.5rem 0 .9rem; padding-left:1.15rem}
+      .card li{margin:.45rem 0}
+      .card li::marker{color:var(--topic,var(--accent))}
+      .card code{font-family:ui-monospace,Menlo,monospace; font-size:.92em; background:rgba(0,0,0,.3); padding:.08rem .35rem; border-radius:6px}
+      .review{
+        display:flex; align-items:center; gap:.6rem; cursor:pointer; font-weight:600;
+        border-top:1px solid var(--border); padding-top:.8rem; user-select:none;
+      }
+      .review input{width:1.25rem; height:1.25rem; accent-color:var(--ok); cursor:pointer; flex:none}
+      .review .state{margin-left:auto; font-size:.85rem; color:var(--muted); font-weight:500}
+      .card.done .review .state{color:var(--ok)}
+      .empty{
+        text-align:center; color:var(--muted); border:1px dashed var(--border);
+        border-radius:var(--radius); padding:2rem 1rem;
+      }
+      .empty[hidden]{display:none}
+
+      .game{
+        display:flex; gap:1rem; align-items:center; margin:1rem 0 0; text-decoration:none; color:var(--text);
+        background:linear-gradient(120deg,#7048ac,#f47785 55%,#ffc467);
+        border-radius:var(--radius); padding:1.15rem 1.2rem; box-shadow:0 14px 32px rgba(0,0,0,.35);
+      }
+      .game .ball{font-size:2.2rem; line-height:1}
+      .game strong{display:block; font-size:1.2rem; letter-spacing:.01em}
+      .game span{color:rgba(255,255,255,.92); font-size:.95rem}
+      .game .go{margin-left:auto; font-weight:800; background:rgba(20,19,44,.85); color:#ffd459; border-radius:999px; padding:.5rem 1rem; white-space:nowrap}
+      footer{text-align:center; color:var(--muted); padding:1.75rem 0 2.5rem}
+      footer .love{color:var(--text); font-weight:700; font-size:1.1rem; margin:0 0 .3rem}
+      .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .progress > div{transition:none}
+      }
+    </style>
   </head>
   <body>
-    <header id="top">
-      <h1>Coding Boot Camp</h1>
-      <img src="./bowtie-cat.png" alt="Profile image of cat wearing a bow tie." />
-      <h2>✨ Open the Console to See What's Happening ✨</h2>
-    </header>
-    <main>
-      <section class="card" id="html-section">
-        
-        <h2>HTML</h2>
-        <ul>
-          <li>The head element contains information about the webpage.</li>
-          <li>The body element represents the visible content shown to the user.</li>
-          <li>Inside the ul element, we need to wrap each list item in a li element.</li>
-        </ul>
-      
-      </section>
-      
-      <section class="card" id="css-section">
+    <div class="wrap">
+      <header id="top">
+        <img class="avatar" src="./bowtie-cat.png" alt="Profile image of cat wearing a bow tie." width="92" height="92" />
+        <p class="eyebrow">Coding Boot Camp</p>
+        <h1>Prework <span class="grad">Study Guide</span></h1>
+        <p class="tagline">My notes on the four prework topics — HTML, CSS, Git, and JavaScript. Search them, filter by topic, and check each card off as you review it.</p>
+        <p class="console-note">✨ Open the console to see what&rsquo;s happening ✨<br />
+          <kbd>Command</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> (macOS) or <kbd>Control</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> (Windows)</p>
+      </header>
 
-        <h2>CSS</h2>
-        <ul>
-          <li>A margin indicates how much space we want around the outside of an element.</li>
-          <li>A padding indicates how much space we want around the content inside an element.</li>Enter your CSS notes here</li>
-        </ul>
+      <div class="toolbar">
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <span class="sr-only">Search notes</span>
+          <input id="search" type="search" placeholder="Search notes… (try &ldquo;margin&rdquo; or &ldquo;branch&rdquo;)" autocomplete="off" />
+        </label>
+        <nav class="chips" aria-label="Filter by topic">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All topics</button>
+          <button type="button" class="chip" data-filter="html" aria-pressed="false">HTML</button>
+          <button type="button" class="chip" data-filter="css" aria-pressed="false">CSS</button>
+          <button type="button" class="chip" data-filter="git" aria-pressed="false">Git</button>
+          <button type="button" class="chip" data-filter="javascript" aria-pressed="false">JavaScript</button>
+        </nav>
+        <div class="progress-row">
+          <span id="progress-label">0 of 4 topics reviewed</span>
+          <div class="progress" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+        <button type="button" class="pick" id="pick">🎲 Pick a topic to study first</button>
+        <p class="pick-result" id="pick-result" aria-live="polite"></p>
+      </div>
 
-      </section>
-      
-      <section class="card" id="git-section">
+      <main>
+        <div class="grid" id="cards">
+          <section class="card" id="html-section" data-topic="html" style="--topic:var(--html)">
+            <div class="card-head">
+              <span class="badge" aria-hidden="true">&lt;/&gt;</span>
+              <h2>HTML</h2>
+              <span class="count">3 notes</span>
+            </div>
+            <p class="intro">The structure of a webpage — the elements that hold its content.</p>
+            <ul>
+              <li>The head element contains information about the webpage.</li>
+              <li>The body element represents the visible content shown to the user.</li>
+              <li>Inside the ul element, we need to wrap each list item in a li element.</li>
+            </ul>
+            <label class="review">
+              <input type="checkbox" data-review="html" />
+              Reviewed
+              <span class="state">Not yet</span>
+            </label>
+          </section>
 
-        <h2>Git</h2>
-        <ul>
-          <li>git status: checks what branch we are currently on</li>
-          <li>git checkout -b branch-name: creates a new branch and switches to it</li>
-          <li>git merge merge the specified branch's history into the current one.</li>
-        </ul>
+          <section class="card" id="css-section" data-topic="css" style="--topic:var(--css)">
+            <div class="card-head">
+              <span class="badge" aria-hidden="true">#</span>
+              <h2>CSS</h2>
+              <span class="count">2 notes</span>
+            </div>
+            <p class="intro">How a webpage looks — spacing, layout, and style.</p>
+            <ul>
+              <li>A margin indicates how much space we want around the outside of an element.</li>
+              <li>A padding indicates how much space we want around the content inside an element.</li>
+            </ul>
+            <label class="review">
+              <input type="checkbox" data-review="css" />
+              Reviewed
+              <span class="state">Not yet</span>
+            </label>
+          </section>
 
-      </section>
-      
-      <section class="card" id="javascript-section">
+          <section class="card" id="git-section" data-topic="git" style="--topic:var(--git)">
+            <div class="card-head">
+              <span class="badge" aria-hidden="true">⑂</span>
+              <h2>Git</h2>
+              <span class="count">3 notes</span>
+            </div>
+            <p class="intro">Version control — tracking changes and working on branches.</p>
+            <ul>
+              <li><code>git status</code>: checks what branch we are currently on</li>
+              <li><code>git checkout -b branch-name</code>: creates a new branch and switches to it</li>
+              <li><code>git merge</code> merge the specified branch&rsquo;s history into the current one.</li>
+            </ul>
+            <label class="review">
+              <input type="checkbox" data-review="git" />
+              Reviewed
+              <span class="state">Not yet</span>
+            </label>
+          </section>
 
-        <h2>JavaScript</h2>
-        <ul>
-          <li>A variable is a named container that allows us to store data in our code.</li>
-          <li>Control flow is the order in which a computer executes code in a script.</li>
-          <li>We debugged the code in script.js so that the functions that we added to the file will run correctly.</li>
-        </ul>
+          <section class="card" id="javascript-section" data-topic="javascript" style="--topic:var(--js)">
+            <div class="card-head">
+              <span class="badge" aria-hidden="true">JS</span>
+              <h2>JavaScript</h2>
+              <span class="count">3 notes</span>
+            </div>
+            <p class="intro">Making pages interactive — variables, control flow, and debugging.</p>
+            <ul>
+              <li>A variable is a named container that allows us to store data in our code.</li>
+              <li>Control flow is the order in which a computer executes code in a script.</li>
+              <li>We debugged the code in script.js so that the functions that we added to the file will run correctly.</li>
+            </ul>
+            <label class="review">
+              <input type="checkbox" data-review="javascript" />
+              Reviewed
+              <span class="state">Not yet</span>
+            </label>
+          </section>
+        </div>
+        <p class="empty" id="empty" hidden>No notes match that search. Try a different word, or clear the filter above.</p>
+        <p class="sr-only" id="results-status" aria-live="polite"></p>
 
-      </section>
-    </main>
+        <a class="game" href="./sunset-slugger/">
+          <span class="ball" aria-hidden="true">⚾</span>
+          <span>
+            <strong>Sunset Slugger</strong>
+            <span>Take a study break — time your swing and hit home runs under the sunset.</span>
+          </span>
+          <span class="go">Play →</span>
+        </a>
+      </main>
 
-    <footer>
-      <p>I love coding!</p>
-    </footer>
+      <footer>
+        <p class="love">I love coding!</p>
+        <p>Prework Study Guide · HTML · CSS · Git · JavaScript</p>
+      </footer>
+    </div>
+
+    <!-- Original prework script: lists the topics and suggests one to study in the console. -->
     <script src="./ASSETS/script.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+        var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+        var search = document.getElementById("search");
+        var empty = document.getElementById("empty");
+        var status = document.getElementById("results-status");
+        var activeFilter = "all";
+        var STORAGE_KEY = "prework-study-guide-reviewed";
+
+        function applyFilters() {
+          var query = search.value.trim().toLowerCase();
+          var visible = 0;
+          cards.forEach(function (card) {
+            var matchesTopic = activeFilter === "all" || card.dataset.topic === activeFilter;
+            var matchesSearch = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            var show = matchesTopic && matchesSearch;
+            card.hidden = !show;
+            if (show) visible++;
+          });
+          empty.hidden = visible !== 0;
+          status.textContent = visible + (visible === 1 ? " topic" : " topics") + " shown.";
+        }
+
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            activeFilter = chip.dataset.filter;
+            chips.forEach(function (c) {
+              c.setAttribute("aria-pressed", String(c === chip));
+            });
+            applyFilters();
+          });
+        });
+        search.addEventListener("input", applyFilters);
+
+        // Reviewed check-off, saved per topic in localStorage.
+        var reviewed = {};
+        try {
+          reviewed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+        } catch (e) {
+          reviewed = {};
+        }
+
+        var fill = document.getElementById("progress-fill");
+        var bar = document.getElementById("progress-bar");
+        var label = document.getElementById("progress-label");
+
+        function renderProgress() {
+          var done = cards.filter(function (card) {
+            return reviewed[card.dataset.topic];
+          }).length;
+          fill.style.width = (done / cards.length) * 100 + "%";
+          bar.setAttribute("aria-valuenow", String(done));
+          label.textContent =
+            done === cards.length
+              ? "All 4 topics reviewed — nice work! 🎉"
+              : done + " of " + cards.length + " topics reviewed";
+        }
+
+        cards.forEach(function (card) {
+          var box = card.querySelector("[data-review]");
+          var state = card.querySelector(".state");
+          function sync() {
+            var isDone = !!reviewed[card.dataset.topic];
+            box.checked = isDone;
+            card.classList.toggle("done", isDone);
+            state.textContent = isDone ? "Done ✓" : "Not yet";
+          }
+          box.addEventListener("change", function () {
+            reviewed[card.dataset.topic] = box.checked;
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(reviewed));
+            } catch (e) { /* storage unavailable; progress still works for this visit */ }
+            sync();
+            renderProgress();
+          });
+          sync();
+        });
+        renderProgress();
+        applyFilters();
+
+        // Same idea as the console script, on the page: suggest a topic at random.
+        var topics = [
+          { name: "HTML", id: "html-section" },
+          { name: "CSS", id: "css-section" },
+          { name: "Git", id: "git-section" },
+          { name: "JavaScript", id: "javascript-section" }
+        ];
+        var result = document.getElementById("pick-result");
+        document.getElementById("pick").addEventListener("click", function () {
+          var topic = topics[Math.floor(Math.random() * topics.length)];
+          result.textContent = "Let's study " + topic.name + "!";
+          // Clear any filter/search that would hide the suggested card, then jump to it.
+          activeFilter = "all";
+          search.value = "";
+          chips.forEach(function (c) {
+            c.setAttribute("aria-pressed", String(c.dataset.filter === "all"));
+          });
+          applyFilters();
+          document.getElementById(topic.id).scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      })();
+    </script>
   </body>
 </html>
